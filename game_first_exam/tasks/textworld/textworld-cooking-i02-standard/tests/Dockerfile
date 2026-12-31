@@ -1,8 +1,8 @@
 FROM docker.io/library/python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db
 COPY test.sh instance.json /tests/
-COPY --from=ghcr.io/mll-lab-nu/efe:game-files-0.9.0@sha256:f6fdd403989c437551d79562139f8011a777e5ac96473c7e6053960684f320eb /grade.py /tests/grade.py
-COPY --from=ghcr.io/mll-lab-nu/efe:game-files-0.9.0@sha256:f6fdd403989c437551d79562139f8011a777e5ac96473c7e6053960684f320eb /reducers.py /tests/reducers.py
-COPY --from=ghcr.io/mll-lab-nu/efe:game-files-0.9.0@sha256:f6fdd403989c437551d79562139f8011a777e5ac96473c7e6053960684f320eb /config_schema.py /tests/config_schema.py
+COPY --from=ghcr.io/mll-lab-nu/efe:game-files-0.9.1@sha256:2cae9c66958538e3dec66128bd2b614cfd88f73cc528198bf88faeb5b26d4ad1 /grade.py /tests/grade.py
+COPY --from=ghcr.io/mll-lab-nu/efe:game-files-0.9.1@sha256:2cae9c66958538e3dec66128bd2b614cfd88f73cc528198bf88faeb5b26d4ad1 /reducers.py /tests/reducers.py
+COPY --from=ghcr.io/mll-lab-nu/efe:game-files-0.9.1@sha256:2cae9c66958538e3dec66128bd2b614cfd88f73cc528198bf88faeb5b26d4ad1 /config_schema.py /tests/config_schema.py
 COPY --from=ghcr.io/mll-lab-nu/efe:textworld-files-0.4.1@sha256:15e74c5427de7afcf88864f64b29c19acf11f16e007afa6905422518058679c1 /instance_schema.py /tests/instance_schema.py
 COPY --from=ghcr.io/mll-lab-nu/efe:textworld-files-0.4.1@sha256:15e74c5427de7afcf88864f64b29c19acf11f16e007afa6905422518058679c1 /metric_rules.py /tests/metric_rules.py
 RUN chmod +x /tests/test.sh

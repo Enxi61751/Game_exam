@@ -64,6 +64,9 @@ class Game:
         self.adapter = self.initial_hash = None
         self.requests, self._spec = {}, {}
         self._observation = None
+        self.record_public_observations = getattr(
+            instance_schema(instance["benchmark"]), "RECORD_PUBLIC_OBSERVATIONS", False
+        )
         self.recorder = Recorder(output)
         self.recorder.event({"event": "start", "instance_sha256": digest(instance)})
 
@@ -112,6 +115,9 @@ class Game:
         if self.started is None and self.final is None:
             self.started = time.monotonic()
 
+    def elapsed_seconds(self):
+        return 0.0 if self.started is None else time.monotonic() - self.started
+
     def check_time(self):
         if self.started is not None and time.monotonic() - self.started >= self.wall_clock:
             self.finalize("time_limit")
@@ -135,8 +141,10 @@ class Game:
             raise TypeError("observation must be an object")
         json.dumps(observation, allow_nan=False)
         self._observation = snapshot_observation(observation)
-        if getattr(instance_schema(self.instance["benchmark"]), "RECORD_PUBLIC_OBSERVATIONS", False):
-            self.recorder.event({"event": "observation", "step": self.steps, "observation": self._observation})
+        if self.record_public_observations:
+            self.recorder.event({"event": "observation", "step": self.steps,
+                                 "elapsed_seconds": self.elapsed_seconds(),
+                                 "observation": self._observation})
 
     def record_frame(self):
         frame = self.adapter.frame()
@@ -191,7 +199,9 @@ class Game:
         self.start()
         self.steps += 1
         try:
+            simulation_started = time.monotonic()
             transition = self.adapter.step(action)
+            simulation_seconds = time.monotonic() - simulation_started
             if not isinstance(transition, Transition) or type(transition.reward) not in (int, float) or not math.isfinite(transition.reward):
                 raise TypeError("step must return Transition with a finite reward increment")
             if type(transition.terminated) is not bool or type(transition.truncated) is not bool:
@@ -203,9 +213,12 @@ class Game:
                 raise ValueError("invalid or undeclared evaluation stop")
             self.reward += float(transition.reward)
             self.terminated, self.truncated = transition.terminated, transition.truncated
-            self.recorder.event({"event": "step", "step": self.steps, "action": action,
-                                 "request_id": rid, "reward": transition.reward,
-                                 "state_sha256": self.adapter.fingerprint()})
+            event = {"event": "step", "step": self.steps, "action": action,
+                     "request_id": rid, "reward": transition.reward,
+                     "state_sha256": self.adapter.fingerprint()}
+            if self.record_public_observations:
+                event.update(elapsed_seconds=self.elapsed_seconds(), adapter_step_seconds=simulation_seconds)
+            self.recorder.event(event)
             self.record_frame()
             self.capture_observation()
             if self.terminated:

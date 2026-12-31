@@ -70,8 +70,11 @@ def validate_compose(compose, benchmark=None):
     from game_native_socket import declared
     native_mount = declared(benchmark)
     services = doc["services"]
-    if native_mount and list(services.get("sim", {}).get("volumes", [])).count(native_mount) != 1:
-        raise ValueError("missing simulator native socket mount")
+    if native_mount:
+        simulator = services.get("sim")
+        mounts = simulator.get("volumes", []) if isinstance(simulator, dict) else []
+        if not isinstance(mounts, list) or mounts.count(native_mount) != 1:
+            raise ValueError("missing simulator native socket mount")
     backend = services.keys() - {"main", "sim", "rcb_monitor"}
     networks = {"default": PRIVATE, **({"backend": PRIVATE} if backend else {})}
     if (doc.keys() - {"services", "networks", "volumes"} or doc.get("networks") != networks

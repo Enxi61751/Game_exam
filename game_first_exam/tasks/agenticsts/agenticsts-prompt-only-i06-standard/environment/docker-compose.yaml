@@ -8,7 +8,7 @@ services:
     cpus: 1   # rcb-monitor
     mem_limit: 1024m   # rcb-monitor
     pids_limit: 128   # rcb-monitor
-    volumes:   # rcb-monitor
+    volumes:
       - rcb_observe:/run/rcb-observe:ro   # rcb-monitor
       - ${RCB_STS2_SOCKET:?provide a private socket}:/run/native-sts2/native.sock:ro
     build:

@@ -1,7 +1,7 @@
 schema_version = "game-suite/2.1"
-version = "0.1.5"
+version = "0.1.6"
 tier = "smoke"
-name = "games-llm4cardgame-rlcard-smoke-v0.1.5"
+name = "games-llm4cardgame-rlcard-smoke-v0.1.6"
 files_images = ["connection-files", "game-files", "llm4cardgame-files"]
 
 [[tasks]]

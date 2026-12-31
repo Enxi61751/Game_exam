@@ -1,7 +1,7 @@
 schema_version = "game-suite/2.1"
-version = "2.0.2"
+version = "2.0.3"
 tier = "evaluation"
-name = "games-llm4cardgame-paper-native-v2.0.2"
+name = "games-llm4cardgame-paper-native-v2.0.3"
 files_images = ["connection-files", "game-files", "llm4cardgame-files", "llm4cardgame-match-files"]
 
 [[tasks]]

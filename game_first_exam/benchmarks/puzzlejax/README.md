@@ -71,3 +71,12 @@ python game_first_exam/tests/test_game_harbor.py
 `puzzlejax-six` freezes level 0 and seed 0 for Atlas Shrank, Lime Rick, Take Heart Lass, Zen Puzzle Garden, Not Snake and Multi-word Dictionary Game. Ten independent coding-agent trials per game are repetitions of that frozen level, not ten distinct levels. All six passed native paired transitions, rewards, termination, PRNG and read-only checks before packaging. The ten-action calibration policies are partial, not winning solutions. Native Harbor acceptance is separately required before model execution.
 
 Atlas Shrank task revision 0.1.1 uses a 300-second client request timeout for first-action JAX compilation. Native actions, 100-action cap and 1200-second agent budget are unchanged. The original 30-second timeout calibration is retained separately.
+
+## Atlas Shrank on Harbor 0.31.0
+
+The simulator compiles one native transition with the frozen initial state
+before serving requests. It discards that transition and preserves the
+initial state and RNG. Both the agent entry and resource monitor wait for
+the simulator health check. A server test measured 135.12 s of cold setup
+and 0.05 s for the first accepted action, with the frozen initial fingerprint
+and a valid independent verdict.

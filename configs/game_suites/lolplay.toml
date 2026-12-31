@@ -1,7 +1,7 @@
 schema_version = "game-suite/2.1"
-version = "0.1.1"
+version = "0.1.2"
 tier = "development"
-name = "games-lolplay-v0.1.1"
+name = "games-lolplay-v0.1.2"
 files_images = ["connection-files", "external-realtime-files", "game-files", "lolplay-files"]
 
 [[tasks]]

@@ -1,7 +1,7 @@
 schema_version = "game-suite/2.1"
-version = "0.1.3"
+version = "0.1.4"
 tier = "smoke"
-name = "games-puzzlejax-native-ascii-v0.1.3"
+name = "games-puzzlejax-native-ascii-v0.1.4"
 files_images = ["connection-files", "game-files", "puzzlejax-files"]
 
 [[tasks]]
